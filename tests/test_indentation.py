@@ -2,7 +2,11 @@
 
 import pytest
 
-from klause.indentation import IndentConfig, compute_newline_indentation
+from klause.indentation import (
+    IndentConfig, 
+    compute_newline_indentation,
+    compute_backspace_dedent
+)
 
 
 @pytest.mark.parametrize(
@@ -64,3 +68,9 @@ def test_tab_configuration_support() -> None:
     indent, _ = compute_newline_indentation("if ready:", config=cfg)
 
     assert indent == "\t"
+
+def test_backspace_dedent_removes_full_indent_level() -> None:
+    assert compute_backspace_dedent("def f():\n    ") == 4
+    assert compute_backspace_dedent("def f():\n        ") == 4
+    assert compute_backspace_dedent("def f():\n      ") == 2
+    assert compute_backspace_dedent("def f():\n    x = 1") == 0

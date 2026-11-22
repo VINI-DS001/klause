@@ -191,3 +191,24 @@ def compute_newline_indentation(
         return _dedent_once(base_indent, cfg), ""
 
     return base_indent, ""
+
+def compute_backspace_dedent(
+    text_before_cursor: str,
+    config: IndentConfig | None = None,
+) -> int:
+    """Return number of leading whitespace characters to delete when backspacing indentation.
+
+    If the cursor is positioned within leading whitespace of the current line,
+    returns the count needed to step back one indentation level. Returns 0 otherwise.
+    """
+    cfg = config or IndentConfig()
+    current_line_before = text_before_cursor.split("\n")[-1]
+
+    if not current_line_before or current_line_before.strip(" \t"):
+        return 0
+
+    if not cfg.use_spaces and current_line_before.endswith("\t"):
+        return 1
+
+    remainder = len(current_line_before) % cfg.tab_width
+    return remainder if remainder > 0 else cfg.tab_width

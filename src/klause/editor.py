@@ -16,7 +16,11 @@ from klause.auto_pairs import (
     evaluate_char_input,
 )
 from klause.buffer import BufferError, EditorBuffer
-from klause.indentation import IndentConfig, compute_newline_indentation
+from klause.indentation import (
+    IndentConfig, 
+    compute_newline_indentation,
+    compute_backspace_dedent
+)
 
 PAIR_TRIGGER_CHARS = tuple(set(OPEN_TO_CLOSE.keys()) | CLOSING_CHARS)
 
@@ -128,8 +132,17 @@ class KlauseEditor:
             if action.handled:
                 self.pt_buffer.delete_before_cursor(count=action.delete_before)
                 self.pt_buffer.delete(count=action.delete_after)
-            else:
-                self.pt_buffer.delete_before_cursor(count=1)
+                return
+            
+            dedent_count = compute_backspace_dedent(
+                doc.text_before_cursor,
+                self.indent_config
+            )
+            if dedent_count > 0:
+                self.pt_buffer.delete_before_cursor(count=dedent_count)
+                return
+            
+            self.pt_buffer.delete_before_cursor(count=1)
 
         @kb.add(Keys.Enter, filter=has_no_selection)
         def _handle_enter(event) -> None:
