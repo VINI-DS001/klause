@@ -1,0 +1,7 @@
+klause (1.0.0) noble; urgency=medium
+
+  * Initial release of Klause TUI code editor for Python.
+  * Implements UTF-8 file buffer management, smart auto-pairing,
+    context-aware Python indentation, syntax highlighting, and status bar.
+
+ -- Vinícius Souza <vinidisz@users.noreply.github.com>  Sun, 06 Dec 2026 14:00:00 -0300

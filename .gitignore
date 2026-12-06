@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.pybuild/
 .pytest_cache/
 build/
 dist/
@@ -9,3 +10,10 @@ dist/
 *.deb
 *.changes
 *.buildinfo
+debian/.debhelper/
+debian/klause/
+debian/files
+debian/debhelper-build-stamp
+debian/*.debhelper
+debian/*.debhelper.log
+debian/*.substvars

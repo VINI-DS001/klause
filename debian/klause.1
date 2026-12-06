@@ -1,0 +1,36 @@
+.TH KLAUSE 1 "December 2026" "klause 1.0.0" "User Commands"
+.SH NAME
+klause \- lightweight terminal-based code editor for Python
+.SH SYNOPSIS
+.B klause
+[\fIOPTIONS\fR] [\fIFILE\fR]
+.SH DESCRIPTION
+.B klause
+is a minimalist, free terminal user interface (TUI) code editor tailored for Python development on Ubuntu and Debian systems.
+It provides UTF-8 file buffer management, smart auto-closing delimiters, context-aware Python indentation, line numbering, and syntax highlighting powered by Pygments.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Show command-line usage summary and exit.
+.TP
+.BR \-v ", " \-\-version
+Display the installed Klause version and exit.
+.SH KEYBOARD SHORTCUTS
+.TP
+.B Ctrl+S
+Save the current file (prompts for a filename if untitled).
+.TP
+.B Ctrl+O
+Open an existing file or create a new one by path.
+.TP
+.B Ctrl+Z
+Undo recent text edits.
+.TP
+.B Ctrl+Q
+Quit the editor (prompts for confirmation if there are unsaved changes).
+.SH CONFIGURATION
+Optional user preferences can be configured in \fI~/.config/klause/config.toml\fR under the \fB[editor]\fR section (\fIuse_spaces\fR, \fItab_width\fR, \fIshow_line_numbers\fR, and \fIsyntax_theme\fR).
+.SH AUTHOR
+Written by Vinícius Souza.
+.SH LICENSE
+GNU General Public License v3.0 or later (GPL-3.0+).

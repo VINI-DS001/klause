@@ -7,8 +7,7 @@ name = "klause"
 version = "1.0.0"
 description = "Lightweight terminal-based code editor for Python"
 readme = "README.md"
-license = "GPL-3.0-only"
-license-files = ["LICENSE"]
+license = { text = "GPL-3.0-only" }
 requires-python = ">=3.10"
 dependencies = [
     "prompt_toolkit>=3.0.0",

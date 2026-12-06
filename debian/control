@@ -1,0 +1,29 @@
+Source: klause
+Section: editors
+Priority: optional
+Maintainer: Vinícius Souza <vinidisz@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+ python3-prompt-toolkit,
+ python3-pygments,
+ python3-pytest
+Standards-Version: 4.6.2
+Homepage: https://github.com/VINI-DS001/klause
+Rules-Requires-Root: no
+
+Package: klause
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-prompt-toolkit,
+ python3-pygments
+Description: Lightweight terminal-based code editor for Python
+ Klause is a minimalist, free terminal user interface (TUI) code
+ editor designed for Python developers on Ubuntu and Debian systems. It features
+ context-aware Python auto-indentation, smart delimiter pairing, line numbers,
+ and syntax highlighting powered by Pygments.
