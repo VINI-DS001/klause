@@ -26,6 +26,7 @@ from klause.indentation import (
 from klause.syntax import build_editor_style, build_lexer, detect_language
 
 PAIR_TRIGGER_CHARS = tuple(set(OPEN_TO_CLOSE.keys()) | CLOSING_CHARS)
+SHORTCUT_HINTS = "Ctrl+S: Save | Ctrl+O: Open | Ctrl+Z: Undo | Ctrl+Q: Quit"
 
 
 class KlauseEditor:
@@ -40,7 +41,7 @@ class KlauseEditor:
         self.config = config or EditorConfig()
         self.indent_config = self.config.to_indent_config()
 
-        self.status_message: str = "Ctrl+S: Save | Ctrl+O: Open | Ctrl+Q: Quit"
+        self.status_message: str = ""
         self._prompt_mode: str | None = None  # None | "save_as" | "open" | "confirm_quit"
 
         self.pt_buffer = Buffer(
@@ -62,12 +63,13 @@ class KlauseEditor:
     def _on_text_changed(self, buf: Buffer) -> None:
         """Synchronize UI text changes back into EditorBuffer."""
         self.editor_buffer.content = buf.text
+        if self.status_message:
+            self.status_message = ""
 
     def _get_header_text(self) -> list[tuple[str, str]]:
         """Render the top title bar."""
         return [
             ("class:header", " Klause "),
-            ("class:status.msg", "— ^S Save  ^O Open  ^Z Undo  ^Q Quit"),
         ]
 
     def _get_status_bar_text(self) -> list[tuple[str, str]]:
@@ -82,16 +84,25 @@ class KlauseEditor:
         else:
             state_fragment = ("class:status.saved", " [Saved] ")
 
-        return [
-            ("class:status.file", f" {self.editor_buffer.display_name}"),
-            state_fragment,
+        fragments: list[tuple[str, str]] = [
+            ("class:status.file", f" {self.editor_buffer.display_name}"), state_fragment,
             ("class:status", " | "),
             ("class:status.lang", f"{lang}"),
             ("class:status", " | "),
             ("class:status.cursor", f"Ln {line}, Col {col}"),
-            ("class:status", "   "),
-            ("class:status.msg", f"{self.status_message}"),
+            ("class:status", " | "),
+            ("class:status.msg", f"{SHORTCUT_HINTS}"),
         ]
+
+        if self.status_message:
+            fragments.extend(
+                [
+                    ("class:status", "  —  "),
+                    ("class:status.saved", f"{self.status_message}"),
+                ]
+            )
+        
+        return fragments
 
     def _get_prompt_label(self) -> list[tuple[str, str]]:
         """Render the label for inline footer prompts."""
@@ -290,10 +301,12 @@ class KlauseEditor:
         @kb.add(Keys.Enter, filter=has_no_selection)
         def _handle_enter(event) -> None:
             doc = self.pt_buffer.document
+            is_python = detect_language(self.editor_buffer.file_path) == "Python"
             primary_indent, trailing_indent = compute_newline_indentation(
                 doc.text_before_cursor,
                 doc.text_after_cursor,
                 self.indent_config,
+                is_python=is_python
             )
             if trailing_indent:
                 self.pt_buffer.insert_text(f"\n{primary_indent}\n{trailing_indent}")

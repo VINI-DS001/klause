@@ -74,3 +74,7 @@ def test_backspace_dedent_removes_full_indent_level() -> None:
     assert compute_backspace_dedent("def f():\n        ") == 4
     assert compute_backspace_dedent("def f():\n      ") == 2
     assert compute_backspace_dedent("def f():\n    x = 1") == 0
+
+def test_plain_text_preserves_existing_indent_without_python_rules() -> None:
+    assert compute_newline_indentation("if example:", is_python=False) == ("", "")
+    assert compute_newline_indentation("  for item:", is_python=False) == ("  ", "")

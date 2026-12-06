@@ -134,6 +134,7 @@ def compute_newline_indentation(
     text_before_cursor: str,
     text_after_cursor: str = "",
     config: IndentConfig | None = None,
+    is_python: bool = True,
 ) -> tuple[str, str]:
     """Compute the indentation to insert when pressing Enter.
 
@@ -146,6 +147,9 @@ def compute_newline_indentation(
     lines = text_before_cursor.split("\n")
     current_line = lines[-1] if lines else ""
     base_indent = get_line_indent(current_line)
+
+    if not is_python:
+        return base_indent, ""
 
     # Check if Enter is pressed directly between an opening and closing bracket: e.g. `func(|)` or `{\n}`
     prev_non_space = current_line.rstrip()[-1:] if current_line.rstrip() else ""
