@@ -77,17 +77,14 @@ class KlauseEditor:
         doc = self.pt_buffer.document
         line = doc.cursor_position_row + 1
         col = doc.cursor_position_col + 1
-        lang = detect_language(self.editor_buffer.file_path)
 
         if self.editor_buffer.is_modified:
-            state_fragment = ("class:status.modified", " [Modified] ")
+            state_fragment = ("class:status.modified", " [Modified]")
         else:
-            state_fragment = ("class:status.saved", " [Saved] ")
+            state_fragment = ("class:status.saved", " [Saved]")
 
         fragments: list[tuple[str, str]] = [
             ("class:status.file", f" {self.editor_buffer.display_name}"), state_fragment,
-            ("class:status", " | "),
-            ("class:status.lang", f"{lang}"),
             ("class:status", " | "),
             ("class:status.cursor", f"Ln {line}, Col {col}"),
             ("class:status", " | "),

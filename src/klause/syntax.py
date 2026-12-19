@@ -43,7 +43,6 @@ def build_editor_style(theme_name: str = "monokai") -> Style:
             "status.file": "bg:#1e1e2e #89b4fa bold",
             "status.modified": "bg:#1e1e2e #f38ba8 bold",
             "status.saved": "bg:#1e1e2e #a6e3a1",
-            "status.lang": "bg:#1e1e2e #f9e2af",
             "status.cursor": "bg:#1e1e2e #cba6f7",
             "status.msg": "bg:#1e1e2e #94e2d5 italic",
             "line-number": "#6c7086",
